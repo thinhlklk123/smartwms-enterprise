@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-single
+web/out
+web/ma-nguon.zip
+.netlify
+.env*

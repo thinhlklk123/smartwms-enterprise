@@ -1,0 +1,39 @@
+{
+  "name": "smartwms-enterprise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SmartWMS Enterprise – ứng dụng web mô phỏng phần mềm quản lý kho doanh nghiệp",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:web": "tsc --noEmit && python3 web/zip.py && node web/pack.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@zxing/library": "^0.21.3",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^1.96.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}
