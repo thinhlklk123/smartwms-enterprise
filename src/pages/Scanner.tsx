@@ -312,6 +312,10 @@ function PhoneCard() {
       {!small && <Steps qr={roomLink(room)}><li>Mở camera điện thoại, quét mã bên cạnh rồi bấm vào đường link hiện ra.</li><li>Bấm <b>Bật camera để quét</b> và cho phép dùng camera.</li><li>Quét nhãn trên điện thoại, màn hình máy tính này đổi theo.</li></Steps>}
     </Card>
   )
+  // Ngoài website thì hai máy không nối được với nhau: chỉ đường sang website
+  if (WEB_LINK && state === 'off') return (
+    <Card title={title}><p>Mở <a href={WEB_LINK} target="_blank" rel="noreferrer" className="font-medium text-navy underline">{WEB_LINK.replace('https://', '')}</a> trên máy tính, vào <b>Quét mã</b> rồi bấm <b>Nối điện thoại</b>. Điện thoại quét nhãn, kho trên trang đó đổi theo, không cần đăng nhập.</p></Card>
+  )
   const scan = <li>Bấm <b>Quét mã</b>, {LIVE_CAMERA ? 'cho phép dùng camera.' : <>chọn việc rồi bấm <b>Chụp nhãn để quét</b>.</>}</li>
   if (CLAUDE_LINK && state === 'off') return (
     <Card title="Mở trên điện thoại"><Steps qr={CLAUDE_LINK}><li>Mở camera điện thoại, quét mã bên cạnh rồi bấm vào đường link hiện ra.</li>{scan}<li>Điện thoại có kho riêng, không đổi theo máy này.</li></Steps></Card>
@@ -320,7 +324,6 @@ function PhoneCard() {
     <Card title={title}>
       {inClaude() && state !== 'off' ? <Steps qr={CLAUDE_LINK}><li>Quét mã bên cạnh, mở bằng Chrome hoặc Safari và đăng nhập cùng tài khoản Claude.</li>{scan}<li>Quét nhãn trên điện thoại, màn hình máy tính này đổi theo.</li></Steps>
         : <p>Bản này chỉ dùng được camera của chính máy đang mở.</p>}
-      {WEB_LINK && <p className={cx(inClaude() && state !== 'off' && 'mt-3 border-t border-line pt-3')}>Trên website <a href={WEB_LINK} target="_blank" rel="noreferrer" className="font-medium text-navy underline">{WEB_LINK.replace('https://', '')}</a>, điện thoại nối với máy tính không cần đăng nhập.</p>}
     </Card>
   )
 }

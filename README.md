@@ -38,8 +38,7 @@ Bấm **Quét mã**, bật camera rồi đưa nhãn vào khung. Đọc được 
 
 - Trình duyệt chỉ cho dùng camera khi trang mở qua `https`, `localhost` hoặc tệp trên máy. Không có camera thì bấm **Chụp ảnh nhãn** hoặc gõ mã.
 - Điện thoại và máy tính dùng chung một kho (xem `src/store/sync.ts`):
-  - Trên website: máy tính mở **Quét mã › Nối điện thoại**, điện thoại quét mã QR hiện ra là vào cùng kho, không cần đăng nhập.
-  - Trong trang Claude: các máy của chủ trang, đăng nhập cùng tài khoản. Người khác mở link công khai thì có kho riêng trên máy mình.
+  - Trên website: máy tính mở **Quét mã › Nối điện thoại**, điện thoại quét mã QR hiện ra là vào cùng kho, không cần đăng nhập. Không nối thì mỗi máy có một kho riêng.
   - Bản chạy từ tệp lưu riêng trên từng máy.
 - Nơi đặt trang không cho dùng camera trực tiếp thì đóng gói với `CAMERA=0`, máy quét đọc mã từ ảnh chụp nhãn. Nơi không cho tải tệp thì bảng số liệu được chép sẵn để dán vào Excel.
 
